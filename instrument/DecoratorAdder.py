@@ -15,7 +15,8 @@ class DecoratorAdder(ast.NodeTransformer):
     
     def visit_FunctionDef(self, node):
         if not self._has_instrument_decorator(node.decorator_list):
-            node.decorator_list.insert(0, ast.Name(id='instrument', ctx=ast.Load()))
+            # Ensure that the instrument decorator is added as close as possible to the definition of the function. (Modified by Natalie Kaufhold, December 2026)
+            node.decorator_list.append(ast.Name(id='instrument', ctx=ast.Load()))
         return node
 
     def _has_instrument_decorator(self, decorators):

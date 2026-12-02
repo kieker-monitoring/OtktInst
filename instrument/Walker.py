@@ -1,8 +1,12 @@
+# Modified by Natalie Kaufhold, December 2026
+
 from MysteryFile import MysteryFile
 import os, importlib
 
 class Walker:
     EXCLUDED_DIRS = {"third_party", ".venv", "venv", "build", "dist", "__pycache__", ".eggs"}
+    
+    EXCLUDE_UNDERSCORE = False
     
     def __init__(self, directory, verbose=False, log_path="instrumentation_skips.log", log_output=False):
         self.SKIP_LOG_PATH = log_path
@@ -24,7 +28,7 @@ class Walker:
     def _is_excluded_path(self, path):
         parts = os.path.normpath(path).split(os.sep)
         return any(
-            part in self.EXCLUDED_DIRS or part.startswith("_")
+            part in self.EXCLUDED_DIRS or (self.EXCLUDE_UNDERSCORE and part.startswith("_"))
             for part in parts
         )
        
